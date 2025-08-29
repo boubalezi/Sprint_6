@@ -18,7 +18,6 @@ class TestFaqSection:
         faq_page.scroll_to_faq_section()
         faq_page.click_on_faq_item(item_number)
         item_text = faq_page.get_faq_dropdown_text(item_number)
-
         assert (
             item_text == expected_text
         ), f"FAQ dropdown item {item_number} have a text {expected_text}"

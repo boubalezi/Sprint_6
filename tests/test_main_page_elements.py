@@ -10,11 +10,12 @@ class TestMainPageElements:
         "На странице ищем логотип Яндекс, кликаем на него и проверяем, что в новом окне через редирект откроется главная страница Дзена"
     )
     def test_yandex_logo_redirection(self, driver):
-        yandex_logo = MainPageScooter(driver)
-        yandex_logo.wait_for_load_order_button_header()
-        yandex_logo.click_on_yandex_logo()
+        main_page = MainPageScooter(driver)
+        main_page.wait_for_load_order_button_header()
+        original_window = main_page.click_on_yandex_logo()
+        main_page.switch_to_new_window(original_window, url_contains="dzen.ru")
+        assert "dzen.ru" in main_page.get_current_url()
 
-        assert "dzen.ru" in driver.current_url
 
     @allure.title("Проверка открытия главной страницы через лого Самокат")
     @allure.description(
@@ -25,5 +26,4 @@ class TestMainPageElements:
         samokat_logo.wait_for_load_order_button_header()
         samokat_logo.click_order_button_header()
         samokat_logo.click_on_samokat_logo()
-
-        assert Urls.BASE_URL in driver.current_url
+        assert Urls.BASE_URL in samokat_logo.get_current_url()
